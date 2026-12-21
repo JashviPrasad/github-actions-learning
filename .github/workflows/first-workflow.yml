@@ -1,5 +1,5 @@
 
-name: Understanding Jobs and Steps
+name: Understanding Checkout
 
 on:
   push:
@@ -9,31 +9,18 @@ on:
   workflow_dispatch:
 
 jobs:
-
   build:
-    name: Build Job
     runs-on: ubuntu-latest
 
     steps:
-      - name: Step 1 - Welcome
-        run: echo "Starting build job"
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
-      - name: Step 2 - Show Date
-        run: date
-
-      - name: Step 3 - Show Directory
+      - name: Show Current Directory
         run: pwd
 
-  test:
-    name: Test Job
-    runs-on: ubuntu-latest
+      - name: List Repository Files
+        run: ls -la
 
-    steps:
-      - name: Step 1 - Start Testing
-        run: echo "Starting test job"
-
-      - name: Step 2 - Check Linux
-        run: uname -a
-
-      - name: Step 3 - Testing Complete
-        run: echo "Tests completed"
+      - name: Display README
+        run: cat README.md
