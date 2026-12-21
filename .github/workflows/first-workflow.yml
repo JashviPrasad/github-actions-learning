@@ -1,27 +1,39 @@
 
-name: My First GitHub Action
+name: Understanding Jobs and Steps
 
 on:
   push:
     branches:
       - main
 
-  pull_request:
-    branches:
-      - main
-
   workflow_dispatch:
 
 jobs:
-  first-job:
+
+  build:
+    name: Build Job
     runs-on: ubuntu-latest
 
     steps:
-      - name: Say Hello
-        run: echo "Hello! My GitHub Actions workflow is running."
+      - name: Step 1 - Welcome
+        run: echo "Starting build job"
 
-      - name: Show Current Directory
+      - name: Step 2 - Show Date
+        run: date
+
+      - name: Step 3 - Show Directory
         run: pwd
 
-      - name: List Files
-        run: ls -la
+  test:
+    name: Test Job
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Step 1 - Start Testing
+        run: echo "Starting test job"
+
+      - name: Step 2 - Check Linux
+        run: uname -a
+
+      - name: Step 3 - Testing Complete
+        run: echo "Tests completed"
